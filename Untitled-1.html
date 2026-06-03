@@ -74,7 +74,153 @@ button:hover{
 <body>
 
 <div class="container">
-    <h1>PENGUMUMAN KELULUSAN  </h1>
+    <h1>PENGUMUMAN KELULUSAN SISWA MA RUHUL QURANI </h1>
+    <p>Masukkan Nisn Anda</p>
+
+    <input type="text" id="nomor" placeholder="Nomor Peserta">
+    <br>
+    <button onclick="cekKelulusan()">CEK HASIL</button>
+
+    <div id="hasil"></div>
+</div>
+
+<script>
+const data = {
+    "0082535872":{
+        nama:"RENDI AFREZA",
+        status:"LULUS",
+        nilai:"mumtaz"
+    },
+    "0087656992":{
+        nama:"Farhan Asshiddiq",
+        status:"LULUS",
+        nilai:"mumtaz"
+    },
+    "0088836987":{
+        nama:"Fahri Fernanda",
+        status:"LULUS",
+        nilai:"mumtaz"
+           },
+    "0088896287":{
+        nama:"teuku hidayat ",
+        status:"LULUS",
+    }
+};
+
+function cekKelulusan(){
+    let nomor = document.getElementById("nomor").value;
+    let hasil = document.getElementById("hasil");
+
+    if(data[nomor]){
+        let siswa = data[nomor];
+
+        if(siswa.status === "LULUS"){
+            hasil.innerHTML = `
+                <h2>${siswa.nama}</h2>
+                <p>Nomor Peserta: ${nomor}</p>
+                <div class="lulus">
+                    SELAMAT ANDA DINYATAKAN LULUS 
+                    Dengan nilai : MUMTAZZ
+                
+                </div>
+            `;
+        }else{
+            hasil.innerHTML = `
+                <h2>${siswa.nama}</h2>
+                <p>Nomor Peserta: ${nomor}</p>
+                <div class="tidak">
+                    MAAF ANDA BELUM LULUS
+                </div>
+            `;
+        }
+    }else{
+        hasil.innerHTML = `
+            <div class="tidak">
+                Data tidak ditemukan!
+            </div>
+        `;
+    }
+}
+</script>
+
+</body>
+</html><!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pengumuman Kelulusan</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial,sans-serif;
+    background:linear-gradient(135deg,#004aad,#00a8ff);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+}
+
+.container{
+    background:white;
+    width:90%;
+    max-width:500px;
+    padding:30px;
+    border-radius:20px;
+    text-align:center;
+    box-shadow:0 10px 30px rgba(0,0,0,0.2);
+}
+
+h1{
+    color:#004aad;
+}
+
+input{
+    width:90%;
+    padding:12px;
+    margin:15px 0;
+    border:2px solid #ddd;
+    border-radius:10px;
+    font-size:16px;
+}
+
+button{
+    background:#004aad;
+    color:white;
+    border:none;
+    padding:12px 25px;
+    border-radius:10px;
+    cursor:pointer;
+    font-size:16px;
+}
+
+button:hover{
+    background:#00307a;
+}
+
+#hasil{
+    margin-top:20px;
+    padding:15px;
+}
+
+.lulus{
+    color:green;
+    font-size:24px;
+    font-weight:bold;
+}
+
+.tidak{
+    color:red;
+    font-size:24px;
+    font-weight:bold;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h1>PENGUMUMAN KELULUSAN SISWA MA RUHUL QURANI </h1>
     <p>Masukkan Nisn Anda</p>
 
     <input type="text" id="nomor" placeholder="Nomor Peserta">
